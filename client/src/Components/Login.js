@@ -37,7 +37,7 @@ function Login() {
   return (
     <AuthLayout heading="Welcome back to VenueGo" points={['Find verified venues near you', 'Admins go straight to the dashboard']}>
       <h2 className="card-title-lg">Log in</h2>
-      <p className="text-muted small mb-3">Use the email and password of your account.</p>
+      <p className="text-muted small mb-3">Customers, venue owners and the admin log in here.</p>
 
       {justRegistered && !message && <Alert color="success" fade={false} className="py-2 small">Account created. You can log in now.</Alert>}
 
@@ -62,7 +62,7 @@ function Login() {
       </Form>
 
       <p className="text-center small mt-3 mb-0">
-        No account yet? <Link to="/">Create one</Link>
+        New to VenueGo? <Link to="/">Create an account</Link>
       </p>
     </AuthLayout>
   );
