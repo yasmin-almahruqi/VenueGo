@@ -1,0 +1,14 @@
+# Dependencies (installed again with npm install)
+node_modules/
+
+# Secrets: never upload these
+.env
+.env.local
+
+# Build output
+client/build/
+
+# Logs and system files
+npm-debug.log*
+.DS_Store
+Thumbs.db

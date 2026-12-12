@@ -1,0 +1,320 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Register page matches the UI snapshot 1`] = `
+<div>
+  <div
+    class="auth-page"
+  >
+    <aside
+      class="auth-side"
+    >
+      <div
+        class="brand brand-light"
+      >
+        <span
+          class="brand-mark"
+        >
+          V
+        </span>
+         VenueGo
+      </div>
+      <div>
+        <h1
+          class="auth-heading"
+        >
+          Book rooms and halls across Oman
+        </h1>
+        <p
+          class="mb-2"
+        >
+          <svg
+            class="me-2"
+            fill="currentColor"
+            height="1em"
+            stroke="currentColor"
+            stroke-width="0"
+            viewBox="0 0 512 512"
+            width="1em"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"
+            />
+          </svg>
+           
+          Only verified venues
+        </p>
+        <p
+          class="mb-2"
+        >
+          <svg
+            class="me-2"
+            fill="currentColor"
+            height="1em"
+            stroke="currentColor"
+            stroke-width="0"
+            viewBox="0 0 512 512"
+            width="1em"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"
+            />
+          </svg>
+           
+          Check real-time availability
+        </p>
+        <p
+          class="mb-2"
+        >
+          <svg
+            class="me-2"
+            fill="currentColor"
+            height="1em"
+            stroke="currentColor"
+            stroke-width="0"
+            viewBox="0 0 512 512"
+            width="1em"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"
+            />
+          </svg>
+           
+          Book and pay online in minutes
+        </p>
+        <p
+          class="mb-2"
+        >
+          <svg
+            class="me-2"
+            fill="currentColor"
+            height="1em"
+            stroke="currentColor"
+            stroke-width="0"
+            viewBox="0 0 512 512"
+            width="1em"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"
+            />
+          </svg>
+           
+          Get confirmations by email and browser
+        </p>
+      </div>
+      <small
+        class="auth-foot"
+      >
+        University of Technology and Applied Sciences – Muscat
+      </small>
+    </aside>
+    <main
+      class="auth-main"
+    >
+      <div
+        class="vg-card auth-card"
+      >
+        <h2
+          class="card-title-lg"
+        >
+          Create your account
+        </h2>
+        <p
+          class="text-muted small mb-3"
+        >
+          Fill in your details to get started.
+        </p>
+        <form
+          class=""
+          novalidate=""
+        >
+          <fieldset
+            class="mb-3"
+          >
+            <legend
+              class="form-label fs-6"
+            >
+              Register as
+            </legend>
+            <div
+              class="role-choice"
+            >
+              <div
+                class="role-option active form-check"
+              >
+                <input
+                  checked=""
+                  class="form-check-input"
+                  id="roleCustomer"
+                  name="role"
+                  type="radio"
+                  value="customer"
+                />
+                <label
+                  class="form-check-label"
+                  for="roleCustomer"
+                >
+                  Customer
+                </label>
+              </div>
+              <div
+                class="role-option  form-check"
+              >
+                <input
+                  class="form-check-input"
+                  id="roleOwner"
+                  name="role"
+                  type="radio"
+                  value="owner"
+                />
+                <label
+                  class="form-check-label"
+                  for="roleOwner"
+                >
+                  Venue Owner
+                </label>
+              </div>
+            </div>
+          </fieldset>
+          <div
+            class="mb-3"
+          >
+            <label
+              class="form-label"
+              for="name"
+            >
+              Full name
+            </label>
+            <input
+              class="form-control"
+              id="name"
+              name="name"
+              placeholder="Enter your first and last name"
+              type="text"
+              value=""
+            />
+            <div
+              class="invalid-feedback"
+            />
+          </div>
+          <div
+            class="mb-3"
+          >
+            <label
+              class="form-label"
+              for="email"
+            >
+              Email
+            </label>
+            <input
+              class="form-control"
+              id="email"
+              name="email"
+              placeholder="name@example.com"
+              type="email"
+              value=""
+            />
+            <div
+              class="invalid-feedback"
+            />
+          </div>
+          <div
+            class="mb-3"
+          >
+            <label
+              class="form-label"
+              for="phone"
+            >
+              Phone number
+            </label>
+            <input
+              class="form-control"
+              id="phone"
+              name="phone"
+              placeholder="9X XXX XXX"
+              type="text"
+              value=""
+            />
+            <div
+              class="invalid-feedback"
+            />
+          </div>
+          <div
+            class="row"
+          >
+            <div
+              class="col-sm-6"
+            >
+              <div
+                class="mb-3"
+              >
+                <label
+                  class="form-label"
+                  for="password"
+                >
+                  Password
+                </label>
+                <input
+                  class="form-control"
+                  id="password"
+                  name="password"
+                  placeholder="Min 8 characters"
+                  type="password"
+                  value=""
+                />
+                <div
+                  class="invalid-feedback"
+                />
+              </div>
+            </div>
+            <div
+              class="col-sm-6"
+            >
+              <div
+                class="mb-3"
+              >
+                <label
+                  class="form-label"
+                  for="confirmPassword"
+                >
+                  Confirm password
+                </label>
+                <input
+                  class="form-control"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  placeholder="Repeat password"
+                  type="password"
+                  value=""
+                />
+                <div
+                  class="invalid-feedback"
+                />
+              </div>
+            </div>
+          </div>
+          <button
+            class="btn btn-primary d-block w-100"
+            type="submit"
+          >
+            Create account
+          </button>
+        </form>
+        <p
+          class="text-center small mt-3 mb-0"
+        >
+          Already have an account? 
+          <a
+            href="/login"
+          >
+            Log in
+          </a>
+        </p>
+      </div>
+    </main>
+  </div>
+</div>
+`;

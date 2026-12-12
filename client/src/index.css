@@ -1,0 +1,90 @@
+/* VenueGo colors from the Figma design */
+:root {
+  --vg-primary: #1d4ed8;
+  --vg-bg: #f5f7fa;
+  --vg-text: #1f2937;
+  --vg-border: #e5e7eb;
+  --bs-primary: #1d4ed8;
+  --bs-primary-rgb: 29, 78, 216;
+}
+
+body {
+  font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--vg-text);
+  background: var(--vg-bg);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--vg-primary);
+  --bs-btn-border-color: var(--vg-primary);
+  --bs-btn-hover-bg: #1e40af;
+  --bs-btn-hover-border-color: #1e40af;
+  font-weight: 600;
+}
+
+.vg-bg { background: var(--vg-bg); }
+
+.vg-card {
+  background: #fff;
+  border: 1px solid var(--vg-border);
+  border-radius: 12px;
+}
+
+/* Brand */
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.15rem; color: var(--vg-primary); }
+.brand-light { color: #fff; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--vg-primary); color: #fff; font-weight: 700;
+}
+.brand-light .brand-mark { background: #fff; color: var(--vg-primary); }
+
+/* Register and Login */
+.auth-page { display: flex; min-height: 100vh; }
+.auth-side {
+  width: 39%; background: var(--vg-primary); color: #fff;
+  padding: 48px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.auth-heading { font-size: 2.2rem; font-weight: 700; line-height: 1.25; margin-bottom: 20px; }
+.auth-foot { opacity: 0.85; }
+.auth-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+.auth-card { width: 100%; max-width: 420px; padding: 32px; }
+.card-title-lg { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+
+.role-choice { display: flex; gap: 8px; }
+.role-option.form-check {
+  flex: 1; margin: 0; cursor: pointer;
+  border: 1px solid var(--vg-border); border-radius: 8px; padding: 8px 12px 8px 36px; font-size: 0.9rem;
+}
+.role-option label { cursor: pointer; }
+.role-option.active { border-color: var(--vg-primary); background: #eff6ff; color: var(--vg-primary); font-weight: 600; }
+
+@media (max-width: 768px) {
+  .auth-page { flex-direction: column; }
+  .auth-side { width: 100%; padding: 24px; gap: 16px; }
+  .auth-heading { font-size: 1.5rem; }
+}
+
+/* Pages after login */
+.top-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fff; border-bottom: 1px solid var(--vg-border); padding: 12px 32px;
+}
+.top-links { display: flex; gap: 24px; font-size: 0.9rem; color: #6b7280; }
+.top-links .active { color: var(--vg-primary); }
+.sidebar {
+  width: 240px; background: #fff; border-right: 1px solid var(--vg-border);
+  padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.side-link { padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 4px; }
+.side-link.active { background: #eff6ff; color: var(--vg-primary); }
+.page { padding: 32px 40px; }
+.page-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 20px; }
+.stat { font-size: 1.6rem; font-weight: 700; }
+
+@media (max-width: 768px) {
+  .sidebar { width: 180px; }
+  .page { padding: 20px; }
+  .top-links { display: none; }
+}
