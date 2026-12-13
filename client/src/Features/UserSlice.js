@@ -33,6 +33,26 @@ export const loadUser = createAsyncThunk('users/loadUser', async (_, { rejectWit
   }
 });
 
+// A-M1F7: sends a 6-digit code to the email of the user
+export const sendResetCode = createAsyncThunk('users/sendResetCode', async (email, { rejectWithValue }) => {
+  try {
+    const response = await api.post('/auth/forgot-password', { email });
+    return response.data.message;
+  } catch (error) {
+    return rejectWithValue(getError(error));
+  }
+});
+
+// A-M1F7: changes the password with the code from the email
+export const resetPassword = createAsyncThunk('users/resetPassword', async (data, { rejectWithValue }) => {
+  try {
+    const response = await api.post('/auth/reset-password', data);
+    return response.data.message;
+  } catch (error) {
+    return rejectWithValue(getError(error));
+  }
+});
+
 const initValue = {
   user: null,
   message: '',

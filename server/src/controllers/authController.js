@@ -1,5 +1,8 @@
+const crypto = require('crypto');
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { User } = require('../models/User');
+const sendEmail = require('../utils/sendEmail');
 
 // Same rules as the register form in the React app
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -80,4 +83,76 @@ function me(req, res) {
   return res.json({ user: publicUser(req.user) });
 }
 
-module.exports = { register, login, me };
+// A-M1F7: POST /api/auth/forgot-password
+// Sends a 6-digit code to the email. The code is saved hashed and expires after 10 minutes.
+async function forgotPassword(req, res) {
+  const { email } = req.body;
+  if (!email || !EMAIL_RE.test(email)) {
+    return res.status(400).json({ message: 'Please enter a valid email address.' });
+  }
+
+  // The same answer is sent for every email, so nobody can find out which emails are registered
+  const answer = { message: 'If this email is registered, a 6-digit code was sent to it.' };
+
+  try {
+    const user = await User.findOne({ email: email.toLowerCase() });
+    if (!user) {
+      console.log(`Forgot password: no account for ${email}`);
+      return res.json(answer);
+    }
+    const code = String(crypto.randomInt(100000, 1000000));
+    user.resetCodeHash = await bcrypt.hash(code, 10);
+    user.resetCodeExpires = new Date(Date.now() + 10 * 60 * 1000);
+    await user.save();
+
+    try {
+      await sendEmail(
+        user.email,
+        'Your VenueGo password reset code',
+        `Hello ${user.name},\n\nYour code to reset your VenueGo password is: ${code}\nThe code expires in 10 minutes.\n\nIf you did not ask for this, you can ignore this email.`
+      );
+      console.log(`Reset code email sent to ${user.email}`);
+    } catch (mailError) {
+      // Backup for development and demos: if the email cannot be sent, the code is shown in the server terminal
+      console.warn(`Email could not be sent (${mailError.message}). Reset code for ${user.email}: ${code}`);
+    }
+    return res.json(answer);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Something went wrong. Please try again.' });
+  }
+}
+
+// A-M1F7: POST /api/auth/reset-password
+async function resetPassword(req, res) {
+  try {
+    const { email, code, password } = req.body;
+    if (!email || !code || !password) {
+      return res.status(400).json({ message: 'Please fill in all the fields.' });
+    }
+    if (String(password).length < 8) {
+      return res.status(400).json({ message: 'The password must be at least 8 characters.' });
+    }
+
+    const user = await User.findOne({ email: email.toLowerCase() }).select('+resetCodeHash +resetCodeExpires');
+    const valid =
+      user &&
+      user.resetCodeHash &&
+      user.resetCodeExpires > new Date() &&
+      (await bcrypt.compare(String(code), user.resetCodeHash));
+    if (!valid) {
+      return res.status(400).json({ message: 'The code is not correct or has expired.' });
+    }
+
+    user.password = password; // hashed by the model before saving
+    user.resetCodeHash = undefined;
+    user.resetCodeExpires = undefined;
+    await user.save();
+    return res.json({ message: 'Your password was changed. You can log in now.' });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Something went wrong. Please try again.' });
+  }
+}
+
+module.exports = { register, login, me, forgotPassword, resetPassword };

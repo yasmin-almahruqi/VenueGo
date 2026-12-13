@@ -15,6 +15,7 @@ function Login() {
   const location = useLocation();
   const { isLoading, message } = useSelector((state) => state.users);
   const justRegistered = location.state?.registered;
+  const passwordReset = location.state?.passwordReset;
 
   // Removes an old error message when the page opens
   useEffect(() => {
@@ -40,6 +41,7 @@ function Login() {
       <p className="text-muted small mb-3">Customers, venue owners and the admin log in here.</p>
 
       {justRegistered && !message && <Alert color="success" fade={false} className="py-2 small">Account created. You can log in now.</Alert>}
+      {passwordReset && !message && <Alert color="success" fade={false} className="py-2 small">Your password was changed. You can log in now.</Alert>}
 
       <Form onSubmit={formik.handleSubmit} noValidate>
         <FormGroup>
@@ -53,6 +55,10 @@ function Login() {
           <Input id="password" name="password" type="password" placeholder="Your password" {...formik.getFieldProps('password')} invalid={hasError('password')} />
           <FormFeedback>{formik.errors.password}</FormFeedback>
         </FormGroup>
+
+        <div className="text-end small mb-3">
+          <Link to="/forgot-password">Forgot password?</Link>
+        </div>
 
         {message && <Alert color="danger" fade={false} className="py-2 small">{message}</Alert>}
 

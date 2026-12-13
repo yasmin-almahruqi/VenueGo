@@ -12,6 +12,9 @@ const userSchema = new mongoose.Schema(
     // select: false means the password is never returned by queries unless we ask for it
     password: { type: String, required: true, minlength: 8, select: false },
     role: { type: String, enum: ROLES, default: 'customer' },
+    // A-M1F7: forgot password code (saved hashed) and its expiry time
+    resetCodeHash: { type: String, select: false },
+    resetCodeExpires: { type: Date, select: false },
   },
   { timestamps: true }
 );

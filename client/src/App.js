@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import Register from './Components/Register';
 import Login from './Components/Login';
+import ForgotPassword from './Components/ForgotPassword';
 import ProtectedRoute, { GuestOnly } from './Components/ProtectedRoute';
 import { CustomerHome, OwnerDashboard, AdminDashboard } from './Components/RolePages';
 import { loadUser } from './Features/UserSlice';
@@ -22,6 +23,7 @@ function App() {
       <Routes>
         <Route path="/" element={<GuestOnly><Register /></GuestOnly>} />
         <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
+        <Route path="/forgot-password" element={<GuestOnly><ForgotPassword /></GuestOnly>} />
         <Route path="/venues" element={<ProtectedRoute roles={['customer']}><CustomerHome /></ProtectedRoute>} />
         <Route path="/owner" element={<ProtectedRoute roles={['owner']}><OwnerDashboard /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminDashboard /></ProtectedRoute>} />
