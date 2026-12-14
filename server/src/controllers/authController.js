@@ -5,6 +5,7 @@ const { User } = require('../models/User');
 const sendEmail = require('../utils/sendEmail');
 
 // Same rules as the register form in the React app
+const NAME_RE = /^[A-Za-z ]+$/; // letters and spaces only
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[79]\d{7}$/; // Omani mobile number: 8 digits starting with 7 or 9
 
@@ -24,6 +25,12 @@ async function register(req, res) {
 
     if (!name || !email || !phone || !password || !role) {
       return res.status(400).json({ message: 'Please fill in all the fields.' });
+    }
+    if (!NAME_RE.test(String(name).trim())) {
+      return res.status(400).json({ message: 'The name can only have letters and spaces.' });
+    }
+    if (String(name).trim().length < 3) {
+      return res.status(400).json({ message: 'Please enter your full name.' });
     }
     if (!EMAIL_RE.test(email)) {
       return res.status(400).json({ message: 'Please enter a valid email address.' });
@@ -45,7 +52,7 @@ async function register(req, res) {
     }
 
     const user = await User.create({
-      name,
+      name: String(name).trim(),
       email: email.toLowerCase(),
       phone: String(phone).replace(/\s|\+968/g, ''),
       password,
