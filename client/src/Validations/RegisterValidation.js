@@ -10,7 +10,8 @@ export const RegisterValidation = yup.object().shape({
     .matches(/^[A-Za-z ]+$/, 'The name can only have letters and spaces.')
     .min(3, 'Please enter your full name.')
     .required('Please enter your full name.'),
-  email: yup.string().email('Please enter a valid email address.').required('Please enter your email.'),
+  // Gmail address with no spaces
+  email: yup.string().required('Please enter your email.').matches(/^\S+$/, 'The email cannot have spaces.').email('Please enter a valid email address.').matches(/@gmail\.com$/i, 'Please use a Gmail address (example@gmail.com).'),
   // Omani mobile number: 8 digits starting with 7 or 9 (spaces are allowed)
   phone: yup
     .string()
