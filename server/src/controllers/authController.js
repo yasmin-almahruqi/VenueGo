@@ -9,6 +9,18 @@ const NAME_RE = /^[A-Za-z ]+$/; // letters and spaces only
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[79]\d{7}$/; // Omani mobile number: 8 digits starting with 7 or 9
 
+// Strong password rules: 8+ characters, capital, small, number, special character, no spaces
+function passwordProblem(password) {
+  const p = String(password || '');
+  if (p.length < 8) return 'The password must be at least 8 characters.';
+  if (/\s/.test(p)) return 'The password cannot have spaces.';
+  if (!/[A-Z]/.test(p)) return 'The password must have a capital letter.';
+  if (!/[a-z]/.test(p)) return 'The password must have a small letter.';
+  if (!/[0-9]/.test(p)) return 'The password must have a number.';
+  if (!/[^A-Za-z0-9\s]/.test(p)) return 'The password must have a special character (like ! @ # $)';
+  return null;
+}
+
 function makeToken(user) {
   // A-M1F3: the token expires after 24 hours
   return jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '24h' });
@@ -38,8 +50,9 @@ async function register(req, res) {
     if (!PHONE_RE.test(String(phone).replace(/\s|\+968/g, ''))) {
       return res.status(400).json({ message: 'Please enter a valid Omani phone number (8 digits).' });
     }
-    if (String(password).length < 8) {
-      return res.status(400).json({ message: 'The password must be at least 8 characters.' });
+    const passwordError = passwordProblem(password);
+    if (passwordError) {
+      return res.status(400).json({ message: passwordError });
     }
     // Only customers and venue owners can register. The Admin account is created by the team.
     if (!['customer', 'owner'].includes(role)) {

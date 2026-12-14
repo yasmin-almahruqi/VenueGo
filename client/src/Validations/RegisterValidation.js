@@ -17,7 +17,8 @@ export const RegisterValidation = yup.object().shape({
     .string()
     .required('Please enter your phone number.')
     .test('omani-phone', 'Please enter a valid Omani phone number (8 digits).', (value) => /^[79]\d{7}$/.test((value || '').replace(/\s/g, ''))),
-  password: yup.string().min(8, 'The password must be at least 8 characters.').required('Please enter a password.'),
+  // Strong password: 8+ characters, capital, small, number, special character, no spaces
+  password: yup.string().required('Please enter a password.').min(8, 'The password must be at least 8 characters.').matches(/^\S+$/, 'The password cannot have spaces.').matches(/[A-Z]/, 'The password must have a capital letter.').matches(/[a-z]/, 'The password must have a small letter.').matches(/[0-9]/, 'The password must have a number.').matches(/[^A-Za-z0-9]/, 'The password must have a special character.'),
   confirmPassword: yup
     .string()
     .oneOf([yup.ref('password')], 'The passwords do not match.')
