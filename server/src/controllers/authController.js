@@ -7,6 +7,7 @@ const sendEmail = require('../utils/sendEmail');
 // Same rules as the register form in the React app
 const NAME_RE = /^[A-Za-z ]+$/; // letters and spaces only
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const GMAIL_RE = /^[^\s@]+@gmail\.com$/i; // Gmail only, no spaces
 const PHONE_RE = /^[79]\d{7}$/; // Omani mobile number: 8 digits starting with 7 or 9
 
 // Strong password rules: 8+ characters, capital, small, number, special character, no spaces
@@ -44,8 +45,14 @@ async function register(req, res) {
     if (String(name).trim().length < 3) {
       return res.status(400).json({ message: 'Please enter your full name.' });
     }
+    if (/\s/.test(String(email))) {
+      return res.status(400).json({ message: 'The email cannot have spaces.' });
+    }
     if (!EMAIL_RE.test(email)) {
       return res.status(400).json({ message: 'Please enter a valid email address.' });
+    }
+    if (!GMAIL_RE.test(email)) {
+      return res.status(400).json({ message: 'Please use a Gmail address (example@gmail.com).' });
     }
     if (!PHONE_RE.test(String(phone).replace(/\s|\+968/g, ''))) {
       return res.status(400).json({ message: 'Please enter a valid Omani phone number (8 digits).' });
@@ -84,6 +91,12 @@ async function login(req, res) {
     const { email, password } = req.body;
     if (!email || !password) {
       return res.status(400).json({ message: 'Please enter your email and password.' });
+    }
+    if (/\s/.test(String(email))) {
+      return res.status(400).json({ message: 'The email cannot have spaces.' });
+    }
+    if (!GMAIL_RE.test(email)) {
+      return res.status(400).json({ message: 'Please use a Gmail address (example@gmail.com).' });
     }
 
     const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
