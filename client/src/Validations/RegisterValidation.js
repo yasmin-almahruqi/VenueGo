@@ -3,7 +3,13 @@ import * as yup from 'yup';
 // Register form rules (FR-01)
 export const RegisterValidation = yup.object().shape({
   role: yup.string().oneOf(['customer', 'owner'], 'Please choose Customer or Venue Owner.').required('Please choose Customer or Venue Owner.'),
-  name: yup.string().trim().min(3, 'Please enter your full name.').required('Please enter your full name.'),
+  // Letters and spaces only, no numbers or symbols
+  name: yup
+    .string()
+    .trim()
+    .matches(/^[A-Za-z ]+$/, 'The name can only have letters and spaces.')
+    .min(3, 'Please enter your full name.')
+    .required('Please enter your full name.'),
   email: yup.string().email('Please enter a valid email address.').required('Please enter your email.'),
   // Omani mobile number: 8 digits starting with 7 or 9 (spaces are allowed)
   phone: yup
