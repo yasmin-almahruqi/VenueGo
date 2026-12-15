@@ -173,8 +173,9 @@ async function resetPassword(req, res) {
     if (!email || !code || !password) {
       return res.status(400).json({ message: 'Please fill in all the fields.' });
     }
-    if (String(password).length < 8) {
-      return res.status(400).json({ message: 'The password must be at least 8 characters.' });
+    const passwordError = passwordProblem(password);
+    if (passwordError) {
+      return res.status(400).json({ message: passwordError });
     }
 
     const user = await User.findOne({ email: email.toLowerCase() }).select('+resetCodeHash +resetCodeExpires');

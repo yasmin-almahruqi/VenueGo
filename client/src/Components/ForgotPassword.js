@@ -96,6 +96,7 @@ function ForgotPassword() {
           <Label for="confirmPassword">Confirm new password</Label>
           <Input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repeat the new password" {...formik.getFieldProps('confirmPassword')} invalid={hasError('confirmPassword')} />
           <FormFeedback>{formik.errors.confirmPassword}</FormFeedback>
+           <FormText>At least 8 characters with a capital letter, a small letter, a number and a symbol (! @ # $). No spaces.</FormText>
         </FormGroup>
 
         {error && <Alert color="danger" fade={false} className="py-2 small">{error}</Alert>}
