@@ -78,6 +78,16 @@ async function register(req, res) {
       password,
       role,
     });
+    try {
+      await sendEmail(
+        user.email,
+        'Welcome to VenueGo',
+        `Hello ${user.name},\n\nWelcome to VenueGo! Your account was created with this email: ${user.email}\nYou can now log in with this email and your password.\n\nIf you did not create this account, you can ignore this email.`
+      );
+      console.log(`Welcome email sent to ${user.email}`);
+    } catch (mailError) {
+      console.warn(`Welcome email could not be sent to ${user.email}: ${mailError.message}`);
+    }
     return res.status(201).json({ message: 'Account created. You can log in now.', user: publicUser(user) });
   } catch (err) {
     console.error(err);
