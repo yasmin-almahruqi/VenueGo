@@ -4,10 +4,10 @@ import { RegisterValidation } from '../RegisterValidation';
 const valid = {
   role: 'customer',
   name: 'Yasmin Al Mahruqi',
-  email: 'yasmin@example.com',
+  email: 'yasmin@gmail.com',
   phone: '9123 4567',
-  password: 'venuego2026',
-  confirmPassword: 'venuego2026',
+  password: 'Venue@2026',
+  confirmPassword: 'Venue@2026',
 };
 
 // Returns the error message of one field, or undefined when the field is valid
@@ -39,8 +39,24 @@ describe('RegisterValidation', () => {
     expect(await errorOf('phone', { ...valid, phone: '7123 4567' })).toBeUndefined();
   });
 
-  test('rejects a password shorter than 8 characters', async () => {
-    expect(await errorOf('password', { ...valid, password: 'abc123' })).toBe('The password must be at least 8 characters.');
+  test('accepts only letters and spaces in the full name', async () => {
+    expect(await errorOf('name', { ...valid, name: 'Yasmin2' })).toBe('The name can only have letters and spaces.');
+    expect(await errorOf('name', { ...valid, name: 'Yasmin@' })).toBe('The name can only have letters and spaces.');
+    expect(await errorOf('name', { ...valid, name: 'yasmin AL mahruqi' })).toBeUndefined();
+  });
+
+  test('accepts only a Gmail address with no spaces', async () => {
+    expect(await errorOf('email', { ...valid, email: 'yasmin@hotmail.com' })).toBe('Please use a Gmail address (example@gmail.com).');
+    expect(await errorOf('email', { ...valid, email: 'yas min@gmail.com' })).toBe('The email cannot have spaces.');
+  });
+
+  test('accepts only a strong password', async () => {
+    expect(await errorOf('password', { ...valid, password: 'Ab@1' })).toBe('The password must be at least 8 characters.');
+    expect(await errorOf('password', { ...valid, password: 'Venue @2026' })).toBe('The password cannot have spaces.');
+    expect(await errorOf('password', { ...valid, password: 'venue@2026' })).toBe('The password must have a capital letter.');
+    expect(await errorOf('password', { ...valid, password: 'VENUE@2026' })).toBe('The password must have a small letter.');
+    expect(await errorOf('password', { ...valid, password: 'Venue@abcd' })).toBe('The password must have a number.');
+    expect(await errorOf('password', { ...valid, password: 'Venue2026' })).toBe('The password must have a special character (like ! @ # $).');
   });
 
   test('rejects passwords that do not match', async () => {

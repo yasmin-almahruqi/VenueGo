@@ -213,13 +213,18 @@ exports[`Register page matches the UI snapshot 1`] = `
               class="form-control"
               id="email"
               name="email"
-              placeholder="name@example.com"
+              placeholder="name@gmail.com"
               type="email"
               value=""
             />
             <div
               class="invalid-feedback"
             />
+            <small
+              class="form-text text-muted"
+            >
+              Please use your real Gmail address. We will send you a welcome email.
+            </small>
           </div>
           <div
             class="mb-3"
@@ -296,6 +301,11 @@ exports[`Register page matches the UI snapshot 1`] = `
               </div>
             </div>
           </div>
+          <small
+            class="d-block mt-n2 mb-3 form-text text-muted"
+          >
+            At least 8 characters with a capital letter, a small letter, a number and a symbol (! @ # $). No spaces.
+          </small>
           <button
             class="btn btn-primary d-block w-100"
             type="submit"

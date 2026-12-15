@@ -41,7 +41,7 @@ function fillForm(values) {
   });
 }
 
-const goodData = { name: 'Yasmin', email: 'yasmin@example.com', phone: '9123 4567', password: 'venuego2026', confirmPassword: 'venuego2026' };
+const goodData = { name: 'Yasmin', email: 'yasmin@gmail.com', phone: '9123 4567', password: 'Venue@2026', confirmPassword: 'Venue@2026' };
 
 describe('Register page', () => {
   beforeEach(() => api.post.mockReset());
@@ -62,7 +62,7 @@ describe('Register page', () => {
     fillForm(goodData);
     fireEvent.click(screen.getByLabelText('Venue Owner'));
     await waitFor(() => expect(screen.getByLabelText('Full name').value).toBe('Yasmin'));
-    expect(screen.getByLabelText('Email').value).toBe('yasmin@example.com');
+    expect(screen.getByLabelText('Email').value).toBe('yasmin@gmail.com');
     expect(screen.getByLabelText('Venue Owner')).toBeChecked();
   });
 
@@ -95,9 +95,9 @@ describe('Register page', () => {
     expect(api.post).toHaveBeenCalledWith('/auth/register', {
       role: 'owner',
       name: 'Yasmin',
-      email: 'yasmin@example.com',
+      email: 'yasmin@gmail.com',
       phone: '91234567',
-      password: 'venuego2026',
+      password: 'Venue@2026',
     });
   });
 
