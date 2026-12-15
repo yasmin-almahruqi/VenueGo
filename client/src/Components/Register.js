@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Form, FormGroup, Label, Input, FormFeedback, Button, Alert, Row, Col } from 'reactstrap';
+import { Form, FormGroup, Label, Input, FormFeedback, FormText, Button, Alert, Row, Col } from 'reactstrap';
 import { useFormik } from 'formik';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
@@ -76,8 +76,9 @@ function Register() {
 
         <FormGroup>
           <Label for="phone">Phone number</Label>
-          <Input id="phone" name="phone" placeholder="9X XXX XXX" {...formik.getFieldProps('phone')} invalid={hasError('phone')} />
-          <FormFeedback>{formik.errors.phone}</FormFeedback>
+          <Input id="email" name="email" type="email" placeholder="name@gmail.com" {...formik.getFieldProps('email')} invalid={hasError('email')} />
+          <FormFeedback>{formik.errors.email}</FormFeedback>
+          <FormText>Please use your real Gmail address. We will send you a welcome email.</FormText>
         </FormGroup>
 
         <Row>
@@ -96,7 +97,9 @@ function Register() {
             </FormGroup>
           </Col>
         </Row>
-
+        <FormText className="d-block mt-n2 mb-3">
+          At least 8 characters with a capital letter, a small letter, a number and a symbol (! @ # $). No spaces.
+        </FormText>
         {message && <Alert color="danger" fade={false} className="py-2 small">{message}</Alert>}
 
         <Button type="submit" color="primary" block disabled={isLoading}>
