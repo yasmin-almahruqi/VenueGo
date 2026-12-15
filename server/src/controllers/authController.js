@@ -178,7 +178,7 @@ async function resetPassword(req, res) {
       return res.status(400).json({ message: passwordError });
     }
 
-    const user = await User.findOne({ email: email.toLowerCase() }).select('+resetCodeHash +resetCodeExpires');
+    const user = await User.findOne({ email: email.toLowerCase() }).select('+resetCodeHash +resetCodeExpires +password');
     const valid =
       user &&
       user.resetCodeHash &&
@@ -186,6 +186,10 @@ async function resetPassword(req, res) {
       (await bcrypt.compare(String(code), user.resetCodeHash));
     if (!valid) {
       return res.status(400).json({ message: 'The code is not correct or has expired.' });
+  // The new password cannot be the same as the old one
+    if (await user.checkPassword(password)) {
+      return res.status(400).json({ message: 'The new password cannot be the same as your old password.' });
+    }
     }
 
     user.password = password; // hashed by the model before saving
