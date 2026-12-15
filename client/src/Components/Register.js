@@ -70,15 +70,15 @@ function Register() {
 
         <FormGroup>
           <Label for="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="name@example.com" {...formik.getFieldProps('email')} invalid={hasError('email')} />
+          <Input id="email" name="email" type="email" placeholder="name@gmail.com" {...formik.getFieldProps('email')} invalid={hasError('email')} />
           <FormFeedback>{formik.errors.email}</FormFeedback>
+          <FormText>Please use your real Gmail address. We will send you a welcome email.</FormText>
         </FormGroup>
 
         <FormGroup>
           <Label for="phone">Phone number</Label>
-          <Input id="email" name="email" type="email" placeholder="name@gmail.com" {...formik.getFieldProps('email')} invalid={hasError('email')} />
-          <FormFeedback>{formik.errors.email}</FormFeedback>
-          <FormText>Please use your real Gmail address. We will send you a welcome email.</FormText>
+          <Input id="phone" name="phone" placeholder="9X XXX XXX" {...formik.getFieldProps('phone')} invalid={hasError('phone')} />
+          <FormFeedback>{formik.errors.phone}</FormFeedback>
         </FormGroup>
 
         <Row>
