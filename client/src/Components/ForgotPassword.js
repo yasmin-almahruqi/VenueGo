@@ -90,13 +90,14 @@ function ForgotPassword() {
           <Label for="password">New password</Label>
           <Input id="password" name="password" type="password" placeholder="Min 8 characters" {...formik.getFieldProps('password')} invalid={hasError('password')} />
           <FormFeedback>{formik.errors.password}</FormFeedback>
+           <FormText>At least 8 characters with a capital letter, a small letter, a number and a symbol (! @ # $). No spaces.</FormText>
         </FormGroup>
 
         <FormGroup>
           <Label for="confirmPassword">Confirm new password</Label>
           <Input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repeat the new password" {...formik.getFieldProps('confirmPassword')} invalid={hasError('confirmPassword')} />
           <FormFeedback>{formik.errors.confirmPassword}</FormFeedback>
-           <FormText>At least 8 characters with a capital letter, a small letter, a number and a symbol (! @ # $). No spaces.</FormText>
+          
         </FormGroup>
 
         {error && <Alert color="danger" fade={false} className="py-2 small">{error}</Alert>}
