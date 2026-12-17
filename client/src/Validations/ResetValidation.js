@@ -2,7 +2,7 @@ import * as yup from 'yup';
 
 // Forgot password form rules (FR-07)
 export const ResetValidation = yup.object().shape({
-  email: yup.string().email('Please enter a valid email address.').required('Please enter your email.'),
+  email: yup.string().required('Please enter your email.').email('Please enter a valid email address.').matches(/\.[A-Za-z]{2,}$/, 'Please enter a valid email address.'),
   code: yup
     .string()
     .matches(/^\d{6}$/, 'The code has 6 digits.')
