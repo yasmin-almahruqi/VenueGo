@@ -6,9 +6,15 @@ const sendEmail = require('../utils/sendEmail');
 
 // Same rules as the register form in the React app
 const NAME_RE = /^[A-Za-z ]+$/; // letters and spaces only
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const GMAIL_RE = /^[^\s@]+@gmail\.com$/i; // Gmail only, no spaces
-const PHONE_RE = /^[79]\d{7}$/; // Omani mobile number: 8 digits starting with 7 or 9
+const EMAIL_RE = /^[^\s@]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$/; // any email provider, no spaces
+// Omani mobile number: 8 digits that start with a range used in Oman (National Numbering Plan of the TRA):
+// 71, 72, 74 to 79, 901 to 909 and 91 to 99. Not used: 70, 73 and 900.
+const PHONE_RE = /^(7[124-9]\d|9[1-9]\d|90[1-9])\d{5}$/;
+
+// Removes the spaces and the country code: "+968 9123 4567" becomes "91234567"
+function cleanPhone(phone) {
+  return String(phone).replace(/\s/g, '').replace(/^\+968/, '');
+}
 
 // Strong password rules: 8+ characters, capital, small, number, special character, no spaces
 function passwordProblem(password) {
@@ -18,7 +24,7 @@ function passwordProblem(password) {
   if (!/[A-Z]/.test(p)) return 'The password must have a capital letter.';
   if (!/[a-z]/.test(p)) return 'The password must have a small letter.';
   if (!/[0-9]/.test(p)) return 'The password must have a number.';
-  if (!/[^A-Za-z0-9\s]/.test(p)) return 'The password must have a special character (like ! @ # $)';
+  if (!/[^A-Za-z0-9\s]/.test(p)) return 'The password must have a special character (like ! @ # $).';
   return null;
 }
 
@@ -51,11 +57,8 @@ async function register(req, res) {
     if (!EMAIL_RE.test(email)) {
       return res.status(400).json({ message: 'Please enter a valid email address.' });
     }
-    if (!GMAIL_RE.test(email)) {
-      return res.status(400).json({ message: 'Please use a Gmail address (example@gmail.com).' });
-    }
-    if (!PHONE_RE.test(String(phone).replace(/\s|\+968/g, ''))) {
-      return res.status(400).json({ message: 'Please enter a valid Omani phone number (8 digits).' });
+    if (!PHONE_RE.test(cleanPhone(phone))) {
+      return res.status(400).json({ message: 'Please enter a valid Omani mobile number (example: 9123 4567).' });
     }
     const passwordError = passwordProblem(password);
     if (passwordError) {
@@ -74,7 +77,7 @@ async function register(req, res) {
     const user = await User.create({
       name: String(name).trim(),
       email: email.toLowerCase(),
-      phone: String(phone).replace(/\s|\+968/g, ''),
+      phone: cleanPhone(phone),
       password,
       role,
     });
@@ -90,6 +93,10 @@ async function register(req, res) {
     }
     return res.status(201).json({ message: 'Account created. You can log in now.', user: publicUser(user) });
   } catch (err) {
+    // 11000 = MongoDB duplicate key: the same email was registered twice at the same moment
+    if (err.code === 11000) {
+      return res.status(409).json({ message: 'This email is already registered.' });
+    }
     console.error(err);
     return res.status(500).json({ message: 'Something went wrong. Please try again.' });
   }
@@ -105,8 +112,8 @@ async function login(req, res) {
     if (/\s/.test(String(email))) {
       return res.status(400).json({ message: 'The email cannot have spaces.' });
     }
-    if (!GMAIL_RE.test(email)) {
-      return res.status(400).json({ message: 'Please use a Gmail address (example@gmail.com).' });
+    if (!EMAIL_RE.test(email)) {
+      return res.status(400).json({ message: 'Please enter a valid email address.' });
     }
 
     const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
@@ -185,13 +192,12 @@ async function resetPassword(req, res) {
       user.resetCodeExpires > new Date() &&
       (await bcrypt.compare(String(code), user.resetCodeHash));
     if (!valid) {
-           return res.status(400).json({ message: 'The code is not correct or has expired.' });
+      return res.status(400).json({ message: 'The code is not correct or has expired.' });
     }
 
     // The new password cannot be the same as the old one
     if (await user.checkPassword(password)) {
       return res.status(400).json({ message: 'The new password cannot be the same as your old password.' });
-    
     }
 
     user.password = password; // hashed by the model before saving
