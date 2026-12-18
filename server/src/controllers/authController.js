@@ -137,7 +137,10 @@ function me(req, res) {
 // Sends a 6-digit code to the email. The code is saved hashed and expires after 10 minutes.
 async function forgotPassword(req, res) {
   const { email } = req.body;
-  if (!email || !EMAIL_RE.test(email)) {
+  if (!email) {
+    return res.status(400).json({ message: 'Please enter your email.' });
+  }
+  if (!EMAIL_RE.test(email)) {
     return res.status(400).json({ message: 'Please enter a valid email address.' });
   }
 
