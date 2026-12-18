@@ -75,7 +75,7 @@ async function register(req, res) {
     }
 
     const user = await User.create({
-      name: String(name).trim(),
+      name: String(name).trim().replace(/\s+/g, ' '), // "Sara   Ali" is saved as "Sara Ali"
       email: email.toLowerCase(),
       phone: cleanPhone(phone),
       password,
