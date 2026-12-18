@@ -64,7 +64,7 @@ function ForgotPassword() {
       <Form onSubmit={formik.handleSubmit} noValidate>
         <FormGroup>
           <Label for="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="name@gmail.com" {...formik.getFieldProps('email')} invalid={hasError('email')} />
+          <Input id="email" name="email" type="email" placeholder="name@example.com" {...formik.getFieldProps('email')} invalid={hasError('email')} />
           <FormFeedback>{formik.errors.email}</FormFeedback>
         </FormGroup>
 
