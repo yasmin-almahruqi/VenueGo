@@ -96,3 +96,18 @@ Press `a` to run all tests. The tests check the register form rules (`RegisterVa
 | GET | `/api/customer/home` | Customer |
 | GET | `/api/owner/dashboard` | Venue Owner |
 | GET | `/api/admin/dashboard` | Admin |
+
+## Validation rules
+
+The same rules are checked in the React forms and on the server.
+
+| Field | Rule |
+|---|---|
+| Full name | Letters and spaces only, at least 3 characters |
+| Email | A valid email of any provider, with no spaces |
+| Phone | A real Omani mobile number: 8 digits starting with 71, 72, 74 to 79, 91 to 99 or 901 to 909. Spaces and +968 are allowed |
+| Password | At least 8 characters with a capital letter, a small letter, a number and a symbol, with no spaces |
+| New password (reset) | The same password rules, and it cannot be the old password |
+| Reset code | 6 digits, valid for 10 minutes |
+
+After registration, the user receives a welcome email.
