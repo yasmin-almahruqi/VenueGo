@@ -34,9 +34,11 @@ describe('RegisterValidation', () => {
     expect(await errorOf('email', { ...valid, email: 'yasmin@' })).toBe('Please enter a valid email address.');
   });
 
-  test('accepts only an Omani mobile number', async () => {
-    expect(await errorOf('phone', { ...valid, phone: '1234' })).toBe('Please enter a valid Omani phone number (8 digits).');
+  test('accepts only a real Omani mobile number', async () => {
+    expect(await errorOf('phone', { ...valid, phone: '1234' })).toBe('Please enter a valid Omani mobile number.');
+    expect(await errorOf('phone', { ...valid, phone: '70000000' })).toBe('Please enter a valid Omani mobile number.');
     expect(await errorOf('phone', { ...valid, phone: '7123 4567' })).toBeUndefined();
+    expect(await errorOf('phone', { ...valid, phone: '+968 9123 4567' })).toBeUndefined();
   });
 
   test('accepts only letters and spaces in the full name', async () => {
@@ -45,8 +47,10 @@ describe('RegisterValidation', () => {
     expect(await errorOf('name', { ...valid, name: 'yasmin AL mahruqi' })).toBeUndefined();
   });
 
-  test('accepts only a Gmail address with no spaces', async () => {
-    expect(await errorOf('email', { ...valid, email: 'yasmin@hotmail.com' })).toBe('Please use a Gmail address (example@gmail.com).');
+  test('accepts any email provider but no spaces', async () => {
+    expect(await errorOf('email', { ...valid, email: 'yasmin@hotmail.com' })).toBeUndefined();
+    expect(await errorOf('email', { ...valid, email: 'yasmin@utas.edu.om' })).toBeUndefined();
+    expect(await errorOf('email', { ...valid, email: 'yasmin@hotmail' })).toBe('Please enter a valid email address.');
     expect(await errorOf('email', { ...valid, email: 'yas min@gmail.com' })).toBe('The email cannot have spaces.');
   });
 
