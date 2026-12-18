@@ -41,11 +41,11 @@ venuego/
 │       └── scripts/        seedAdmin.js
 └── client/                 React app
     └── src/
-        ├── Components/     Register, Login, role pages, layouts, protected route
+        ├── Components/     Register, Login, ForgotPassword, role pages, layouts, protected route
         │   └── __tests__/  Register page tests
-        ├── Features/       UserSlice.js (Redux: register, login, logout)
-        ├── Validations/    Yup rules of the register and login forms
-        │   └── __tests__/  RegisterValidation tests
+        ├── Features/       UserSlice.js (Redux: register, login, forgot password, logout)
+        ├── Validations/    Yup rules of the register, login and reset password forms
+        │   └── __tests__/  RegisterValidation and ResetValidation tests
         ├── store.js        Redux store
         └── api.js          axios with the login token
 ```
