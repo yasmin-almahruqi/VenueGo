@@ -58,7 +58,7 @@ async function register(req, res) {
       return res.status(400).json({ message: 'Please enter a valid email address.' });
     }
     if (!PHONE_RE.test(cleanPhone(phone))) {
-      return res.status(400).json({ message: 'Please enter a valid Omani mobile number (example: 9123 4567).' });
+      return res.status(400).json({ message: 'Please enter a valid Omani mobile number.' });
     }
     const passwordError = passwordProblem(password);
     if (passwordError) {
