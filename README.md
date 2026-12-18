@@ -35,8 +35,9 @@ venuego/
 │       ├── config/db.js    MongoDB connection
 │       ├── models/User.js  user schema, roles, password hashing
 │       ├── middleware/     JWT check and role check
-│       ├── controllers/    register, login, me
+│       ├── controllers/    register, login, me, forgot and reset password
 │       ├── routes/         /api/auth and role routes
+│       ├── utils/          sendEmail.js (welcome and reset code emails)
 │       └── scripts/        seedAdmin.js
 └── client/                 React app
     └── src/
