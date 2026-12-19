@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Button } from 'reactstrap';
 import { FaSignOutAlt } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
@@ -18,9 +19,36 @@ function LogoutButton() {
   );
 }
 
+// First letters of the first two names, e.g. "Sara Hamed" -> "SH"
+export function initials(name = '') {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('');
+}
+
+// Dark mode button: the choice is saved in the browser
+function DarkModeToggle() {
+  const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }, [dark]);
+
+  return (
+    <button type="button" className="theme-toggle" aria-pressed={dark} onClick={() => setDark(!dark)}>
+      <span className="theme-dot" /> {dark ? 'Light mode' : 'Dark mode'}
+    </button>
+  );
+}
+
 // Top bar of the Customer pages (like Nav/Customer in Figma)
 export function CustomerLayout({ children }) {
   const user = useSelector((state) => state.users.user);
+  const firstName = user?.name?.trim().split(/\s+/)[0];
   return (
     <div className="min-vh-100">
       <header className="top-nav">
@@ -32,7 +60,9 @@ export function CustomerLayout({ children }) {
           <span>My Bookings</span>
         </nav>
         <div className="d-flex align-items-center gap-3">
-          <span className="small">{user?.name}</span>
+          <DarkModeToggle />
+          <span className="avatar" aria-hidden="true">{initials(user?.name)}</span>
+          <span className="user-name">{firstName}</span>
           <LogoutButton />
         </div>
       </header>
