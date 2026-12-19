@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Card, CardBody, Row, Col, Alert } from 'reactstrap';
 import api, { getError } from '../api';
 import { CustomerLayout, SidebarLayout } from './Layouts';
+import VenuesList from './VenuesList';
 
 // Loads the data of a role-protected API route (A-M1F4)
 function useRoleData(url) {
@@ -28,13 +29,11 @@ function Welcome({ data, error, roleText }) {
   );
 }
 
-// Customer first page (S-03 Venues list, completed in Course Project 2)
+// Customer first page after login: S-03 Venues list (Figure 5.6)
 export function CustomerHome() {
-  const result = useRoleData('/customer/home');
   return (
     <CustomerLayout>
-      <h1 className="page-title">Venues</h1>
-      <Welcome {...result} roleText="a Customer" />
+      <VenuesList />
     </CustomerLayout>
   );
 }
