@@ -3,6 +3,7 @@ import { Form, FormGroup, Label, Input, FormFeedback, FormText, Button, Alert } 
 import { useFormik } from 'formik';
 import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
+import { FaCheckCircle } from 'react-icons/fa';
 import AuthLayout from './AuthLayout';
 import { ResetValidation } from '../Validations/ResetValidation';
 import { sendResetCode, resetPassword } from '../Features/UserSlice';
@@ -72,7 +73,23 @@ function ForgotPassword() {
           {sending ? 'Sending...' : 'Send code'}
         </Button>
 
-        {info && <Alert color="success" fade={false} className="py-2 small">{info}</Alert>}
+        {/* After the code is sent: green message and help if the email does not arrive */}
+        {info && (
+          <>
+            <div className="notice-success" role="status">
+              <FaCheckCircle className="notice-icon" />
+              <span>Please check your email inbox for a 6-digit code to complete the reset.</span>
+            </div>
+            <div className="reset-help">
+              <h3>Didn't receive the email?</h3>
+              <p>Try the following:</p>
+              <ul>
+                <li>Check your spam or junk folder.</li>
+                <li>Confirm you entered your email correctly without typos.</li>
+              </ul>
+            </div>
+          </>
+        )}
 
         <FormGroup>
           <Label for="code">Verification code</Label>
@@ -90,14 +107,13 @@ function ForgotPassword() {
           <Label for="password">New password</Label>
           <Input id="password" name="password" type="password" placeholder="Min 8 characters" {...formik.getFieldProps('password')} invalid={hasError('password')} />
           <FormFeedback>{formik.errors.password}</FormFeedback>
-           <FormText>At least 8 characters with a capital letter, a small letter, a number and a symbol (! @ # $). No spaces.</FormText>
+          <FormText>At least 8 characters with a capital letter, a small letter, a number and a symbol (! @ # $). No spaces.</FormText>
         </FormGroup>
 
         <FormGroup>
           <Label for="confirmPassword">Confirm new password</Label>
           <Input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repeat the new password" {...formik.getFieldProps('confirmPassword')} invalid={hasError('confirmPassword')} />
           <FormFeedback>{formik.errors.confirmPassword}</FormFeedback>
-          
         </FormGroup>
 
         {error && <Alert color="danger" fade={false} className="py-2 small">{error}</Alert>}
