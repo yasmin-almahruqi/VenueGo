@@ -158,7 +158,18 @@ body {
 .venue-meta .nowrap { white-space: nowrap; }
 .venue-price { color: var(--vg-primary); font-weight: 700; margin: 0; }
 [data-bs-theme='dark'] .venue-price { color: #93c5fd; }
-
+/* S-17 Reset password: message after the code is sent */
+.notice-success {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 6px solid #16a34a;
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; color: #065f46;
+}
+.notice-icon { color: #16a34a; font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.reset-help { margin-bottom: 20px; }
+.reset-help h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+.reset-help p { margin-bottom: 4px; }
+.reset-help ul { padding-left: 20px; margin: 0; }
+.reset-help li { margin-bottom: 2px; }
 @media (max-width: 992px) {
   .venues-layout { grid-template-columns: 1fr; }
 }
